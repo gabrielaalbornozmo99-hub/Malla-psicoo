@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malla Psicología UA 2022 · Interactiva (simple)</title>
+<style>
+body{font-family:-apple-system,system-ui,Segoe UI,Roboto,Arial;margin:0;color:#111;background:#fff}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e7eb}
+.wrap{max-width:1200px;margin:0 auto;padding:12px 16px}
+h1{margin:0;font-size:20px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+select,input[type=search],button{padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;background:#fff}
+.grid{display:grid;grid-template-columns:200px repeat(10,minmax(140px,1fr));gap:8px;padding:12px 16px}
+.col-head{position:sticky;top:66px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;text-align:center;padding:6px 0;font-weight:600}
+.area{position:sticky;left:0;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px;padding:10px;font-weight:700}
+.lane{display:flex;flex-direction:column;gap:6px}
+.card{border:1px solid #e5e7eb;border-radius:8px;padding:10px;background:#fff;position:relative;min-height:52px;cursor:pointer}
+.card .title{font-weight:600}
+.card .state{position:absolute;right:8px;top:8px;font-size:11px;padding:2px 6px;border-radius:999px;background:#eef2ff;border:1px solid #c7d2fe}
+.card.aprobada .state{background:#ecfdf5;border-color:#bbf7d0}
+.card.disponible .state{background:#fff7ed;border-color:#fed7aa}
+.card.bloqueada .state{background:#fef2f2;border-color:#fecaca}
+.hidden{display:none !important}
+aside#drawer{position:fixed;right:0;top:0;bottom:0;width:min(420px,92vw);background:#fff;border-left:1px solid #e5e7eb;transform:translateX(100%);transition:.2s;display:flex;flex-direction:column}
+aside#drawer.open{transform:translateX(0)}
+.drawer-hd{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #e5e7eb}
+.drawer-body{padding:12px;overflow:auto}
+.pill{display:inline-block;font-size:12px;padding:2px 6px;border:1px solid #e5e7eb;border-radius:999px;background:#f9fafb}
+.count{font-size:12px;color:#6b7280}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Malla Psicología UA 2022 · Interactiva</h1>
+  <div class="controls">
+    <select id="statusFilter">
+      <option value="todas">Todas</option>
+      <option value="aprobadas">Aprobadas</option>
+      <option value="pendientes">Pendientes</option>
+      <option value="disponibles">Disponibles</option>
+      <option value="bloqueadas">Bloqueadas</option>
+    </select>
+    <select id="areaFilter">
+      <option value="todas">Todas las áreas</option>
+      <option value="Formación básica">Formación básica</option>
+      <option value="Formación profesional">Formación profesional</option>
+      <option value="Formación general">Formación general</option>
+    </select>
+    <select id="semesterFilter">
+      <option value="todos">Todos los semestres</option>
+      <option value="1">Semestre 1</option><option value="2">Semestre 2</option><option value="3">Semestre 3</option><option value="4">Semestre 4</option><option value="5">Semestre 5</option><option value="6">Semestre 6</option><option value="7">Semestre 7</option><option value="8">Semestre 8</option><option value="9">Semestre 9</option><option value="10">Semestre 10</option>
+    </select>
+    <input id="search" type="search" placeholder="Buscar asignatura…">
+    <button id="exportBtn">Exportar</button>
+    <label for="importFile" style="border:1px solid #d1d5db;border-radius:8px;padding:8px 10px;cursor:pointer;background:#fff">Importar</label>
+    <input id="importFile" type="file" accept="application/json" style="display:none">
+    <div class="count" id="count"></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="grid" id="grid">
+    <div></div>
+    <div class="col-head">1</div><div class="col-head">2</div><div class="col-head">3</div><div class="col-head">4</div><div class="col-head">5</div><div class="col-head">6</div><div class="col-head">7</div><div class="col-head">8</div><div class="col-head">9</div><div class="col-head">10</div>
+    <div class="area">FORMACIÓN BÁSICA</div><div class="lane" data-area="Formación básica" data-sem="1"><div class="card" data-name="Fundamentos Neuroanatómicos y Funcionales del Sistema Nervioso" data-sem="1" data-area="Formación básica" data-pre=""><div class="title">Fundamentos Neuroanatómicos y Funcionales del Sistema Nervioso</div><div class="state">pendiente</div></div><div class="card" data-name="Fundamentos Socioculturales de la Psicología" data-sem="1" data-area="Formación básica" data-pre=""><div class="title">Fundamentos Socioculturales de la Psicología</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación básica" data-sem="2"><div class="card" data-name="Epistemología Aplicada a la Psicología" data-sem="2" data-area="Formación básica" data-pre=""><div class="title">Epistemología Aplicada a la Psicología</div><div class="state">pendiente</div></div><div class="card" data-name="Introducción a la Neurociencia" data-sem="2" data-area="Formación básica" data-pre="Fundamentos Neuroanatómicos y Funcionales del Sistema Nervioso"><div class="title">Introducción a la Neurociencia</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación básica" data-sem="3"><div class="card" data-name="Neuropsicología" data-sem="3" data-area="Formación básica" data-pre="Introducción a la Neurociencia"><div class="title">Neuropsicología</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación básica" data-sem="4"></div><div class="lane" data-area="Formación básica" data-sem="5"></div><div class="lane" data-area="Formación básica" data-sem="6"></div><div class="lane" data-area="Formación básica" data-sem="7"></div><div class="lane" data-area="Formación básica" data-sem="8"></div><div class="lane" data-area="Formación básica" data-sem="9"></div><div class="lane" data-area="Formación básica" data-sem="10"></div><div class="area">FORMACIÓN PROFESIONAL</div><div class="lane" data-area="Formación profesional" data-sem="1"><div class="card" data-name="Procesos Psicológicos I" data-sem="1" data-area="Formación profesional" data-pre=""><div class="title">Procesos Psicológicos I</div><div class="state">pendiente</div></div><div class="card" data-name="Taller de Habilidades Profesionales I" data-sem="1" data-area="Formación profesional" data-pre=""><div class="title">Taller de Habilidades Profesionales I</div><div class="state">pendiente</div></div><div class="card" data-name="Introducción a la Psicología" data-sem="1" data-area="Formación profesional" data-pre=""><div class="title">Introducción a la Psicología</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación profesional" data-sem="2"><div class="card" data-name="Procesos Psicológicos II" data-sem="2" data-area="Formación profesional" data-pre="Procesos Psicológicos I"><div class="title">Procesos Psicológicos II</div><div class="state">pendiente</div></div><div class="card" data-name="Taller de Habilidades Profesionales II" data-sem="2" data-area="Formación profesional" data-pre="Taller de Habilidades Profesionales I"><div class="title">Taller de Habilidades Profesionales II</div><div class="state">pendiente</div></div><div class="card" data-name="Psicología Social" data-sem="2" data-area="Formación profesional" data-pre=""><div class="title">Psicología Social</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación profesional" data-sem="3"><div class="card" data-name="Psicología de la Personalidad" data-sem="3" data-area="Formación profesional" data-pre=""><div class="title">Psicología de la Personalidad</div><div class="state">pendiente</div></div><div class="card" data-name="Psicología del Desarrollo I: Primera y Segunda Infancia" data-sem="3" data-area="Formación profesional" data-pre=""><div class="title">Psicología del Desarrollo I: Primera y Segunda Infancia</div><div class="state">pendiente</div></div><div class="card" data-name="Teorías Psicológicas I" data-sem="3" data-area="Formación profesional" data-pre=""><div class="title">Teorías Psicológicas I</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación profesional" data-sem="4"><div class="card" data-name="Evaluación Psicométrica" data-sem="4" data-area="Formación profesional" data-pre="Psicología de la Personalidad"><div class="title">Evaluación Psicométrica</div><div class="state">pendiente</div></div><div class="card" data-name="Intervención Psicosocial con Grupos" data-sem="4" data-area="Formación profesional" data-pre="Psicología Social"><div class="title">Intervención Psicosocial con Grupos</div><div class="state">pendiente</div></div><div class="card" data-name="Introducción a la Investigación en Psicología" data-sem="4" data-area="Formación profesional" data-pre=""><div class="title">Introducción a la Investigación en Psicología</div><div class="state">pendiente</div></div><div class="card" data-name="Psicología del Desarrollo II: Adolescencia y Adultez" data-sem="4" data-area="Formación profesional" data-pre=""><div class="title">Psicología del Desarrollo II: Adolescencia y Adultez</div><div class="state">pendiente</div></div><div class="card" data-name="Teorías Psicológicas II" data-sem="4" data-area="Formación profesional" data-pre=""><div class="title">Teorías Psicológicas II</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación profesional" data-sem="5"><div class="card" data-name="Evaluación Proyectiva" data-sem="5" data-area="Formación profesional" data-pre="Psicología de la Personalidad"><div class="title">Evaluación Proyectiva</div><div class="state">pendiente</div></div><div class="card" data-name="Intervención Sociocomunitaria" data-sem="5" data-area="Formación profesional" data-pre="Intervención Psicosocial con Grupos"><div class="title">Intervención Sociocomunitaria</div><div class="state">pendiente</div></div><div class="card" data-name="Metodología y Análisis de Datos Cuantitativos" data-sem="5" data-area="Formación profesional" data-pre="Introducción a la Investigación en Psicología"><div class="title">Metodología y Análisis de Datos Cuantitativos</div><div class="state">pendiente</div></div><div class="card" data-name="Psicología Organizacional" data-sem="5" data-area="Formación profesional" data-pre=""><div class="title">Psicología Organizacional</div><div class="state">pendiente</div></div><div class="card" data-name="Teorías Psicológicas III" data-sem="5" data-area="Formación profesional" data-pre=""><div class="title">Teorías Psicológicas III</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación profesional" data-sem="6"><div class="card" data-name="Psicodiagnóstico Infanto Juvenil" data-sem="6" data-area="Formación profesional" data-pre="Evaluación Psicométrica||Evaluación Proyectiva"><div class="title">Psicodiagnóstico Infanto Juvenil</div><div class="state">pendiente</div></div><div class="card" data-name="Intervención en Organizaciones" data-sem="6" data-area="Formación profesional" data-pre="Psicología Organizacional"><div class="title">Intervención en Organizaciones</div><div class="state">pendiente</div></div><div class="card" data-name="Metodología y Análisis de Datos Cualitativos" data-sem="6" data-area="Formación profesional" data-pre="Introducción a la Investigación en Psicología"><div class="title">Metodología y Análisis de Datos Cualitativos</div><div class="state">pendiente</div></div><div class="card" data-name="Teorías Psicológicas IV" data-sem="6" data-area="Formación profesional" data-pre=""><div class="title">Teorías Psicológicas IV</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación profesional" data-sem="7"><div class="card" data-name="Psicodiagnóstico Adulto" data-sem="7" data-area="Formación profesional" data-pre="Evaluación Psicométrica||Evaluación Proyectiva"><div class="title">Psicodiagnóstico Adulto</div><div class="state">pendiente</div></div><div class="card" data-name="Intervención Clínica Infanto Juvenil" data-sem="7" data-area="Formación profesional" data-pre="Psicodiagnóstico Infanto Juvenil||Psicopatología y Psicofarmacología Infanto Juvenil"><div class="title">Intervención Clínica Infanto Juvenil</div><div class="state">pendiente</div></div><div class="card" data-name="Proyecto de Tesis" data-sem="7" data-area="Formación profesional" data-pre="Metodología y Análisis de Datos Cuantitativos||Metodología y Análisis de Datos Cualitativos"><div class="title">Proyecto de Tesis</div><div class="state">pendiente</div></div><div class="card" data-name="Psicología de la Educación" data-sem="7" data-area="Formación profesional" data-pre=""><div class="title">Psicología de la Educación</div><div class="state">pendiente</div></div><div class="card" data-name="Psicopatología y Psicofarmacología Infanto Juvenil" data-sem="7" data-area="Formación profesional" data-pre=""><div class="title">Psicopatología y Psicofarmacología Infanto Juvenil</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación profesional" data-sem="8"><div class="card" data-name="Desempeño Ético del Psicólogo" data-sem="8" data-area="Formación profesional" data-pre=""><div class="title">Desempeño Ético del Psicólogo</div><div class="state">pendiente</div></div><div class="card" data-name="Intervención Clínica Adulto" data-sem="8" data-area="Formación profesional" data-pre="Psicodiagnóstico Adulto||Psicopatología y Psicofarmacología Adulto"><div class="title">Intervención Clínica Adulto</div><div class="state">pendiente</div></div><div class="card" data-name="Seminario de Tesis" data-sem="8" data-area="Formación profesional" data-pre="Proyecto de Tesis"><div class="title">Seminario de Tesis</div><div class="state">pendiente</div></div><div class="card" data-name="Intervención Psicoeducativa en Contextos Escolares" data-sem="8" data-area="Formación profesional" data-pre="Psicología de la Educación"><div class="title">Intervención Psicoeducativa en Contextos Escolares</div><div class="state">pendiente</div></div><div class="card" data-name="Psicopatología y Psicofarmacología Adulto" data-sem="8" data-area="Formación profesional" data-pre=""><div class="title">Psicopatología y Psicofarmacología Adulto</div><div class="state">pendiente</div></div><div class="card" data-name="Psicología de la Salud" data-sem="8" data-area="Formación profesional" data-pre=""><div class="title">Psicología de la Salud</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación profesional" data-sem="9"><div class="card" data-name="Psicología Jurídica" data-sem="9" data-area="Formación profesional" data-pre=""><div class="title">Psicología Jurídica</div><div class="state">pendiente</div></div><div class="card" data-name="Práctica Avanzada I" data-sem="9" data-area="Formación profesional" data-pre="*Todas las asignaturas hasta el 8° semestre*"><div class="title">Práctica Avanzada I</div><div class="state">pendiente</div></div><div class="card" data-name="Optativo de Especialidad I" data-sem="9" data-area="Formación profesional" data-pre=""><div class="title">Optativo de Especialidad I</div><div class="state">pendiente</div></div><div class="card" data-name="Optativo de Especialidad II" data-sem="9" data-area="Formación profesional" data-pre=""><div class="title">Optativo de Especialidad II</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación profesional" data-sem="10"><div class="card" data-name="Práctica Avanzada II" data-sem="10" data-area="Formación profesional" data-pre="Práctica Avanzada I"><div class="title">Práctica Avanzada II</div><div class="state">pendiente</div></div><div class="card" data-name="Optativo de Especialidad III" data-sem="10" data-area="Formación profesional" data-pre=""><div class="title">Optativo de Especialidad III</div><div class="state">pendiente</div></div><div class="card" data-name="Optativo de Especialidad IV" data-sem="10" data-area="Formación profesional" data-pre=""><div class="title">Optativo de Especialidad IV</div><div class="state">pendiente</div></div></div><div class="area">FORMACIÓN GENERAL</div><div class="lane" data-area="Formación general" data-sem="1"><div class="card" data-name="Electivo de Comunicación I" data-sem="1" data-area="Formación general" data-pre=""><div class="title">Electivo de Comunicación I</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación general" data-sem="2"><div class="card" data-name="Electivo de Comunicación II" data-sem="2" data-area="Formación general" data-pre=""><div class="title">Electivo de Comunicación II</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación general" data-sem="3"><div class="card" data-name="Electivo de Desarrollo del Pensamiento" data-sem="3" data-area="Formación general" data-pre=""><div class="title">Electivo de Desarrollo del Pensamiento</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación general" data-sem="4"><div class="card" data-name="Electivo de Desarrollo Personal" data-sem="4" data-area="Formación general" data-pre=""><div class="title">Electivo de Desarrollo Personal</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación general" data-sem="5"><div class="card" data-name="Electivo de Responsabilidad Social" data-sem="5" data-area="Formación general" data-pre=""><div class="title">Electivo de Responsabilidad Social</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación general" data-sem="6"><div class="card" data-name="Electivo de Ética" data-sem="6" data-area="Formación general" data-pre=""><div class="title">Electivo de Ética</div><div class="state">pendiente</div></div></div><div class="lane" data-area="Formación general" data-sem="7"></div><div class="lane" data-area="Formación general" data-sem="8"></div><div class="lane" data-area="Formación general" data-sem="9"></div><div class="lane" data-area="Formación general" data-sem="10"></div>
+  </section>
+</main>
+
+<aside id="drawer" aria-live="polite">
+  <div class="drawer-hd">
+    <strong>Detalle de asignatura</strong>
+    <button id="closeBtn">Cerrar</button>
+  </div>
+  <div class="drawer-body">
+    <div style="font-size:18px;font-weight:700" id="dTitle"></div>
+    <p><span class="pill">Semestre</span> <span id="dSem"></span></p>
+    <p><span class="pill">Área</span> <span id="dArea"></span></p>
+    <p><span class="pill">Estado</span> <span id="dState"></span></p>
+    <p><span class="pill">Prerrequisitos</span> <span id="dPre"></span></p>
+    <button id="toggleBtn">Marcar/Desmarcar aprobada</button>
+  </div>
+</aside>
+
+<script>
+// Dataset
+var courses = [{'name': 'Fundamentos Neuroanatómicos y Funcionales del Sistema Nervioso', 'sem': 1, 'area': 'Formación básica', 'pre': []}, {'name': 'Fundamentos Socioculturales de la Psicología', 'sem': 1, 'area': 'Formación básica', 'pre': []}, {'name': 'Epistemología Aplicada a la Psicología', 'sem': 2, 'area': 'Formación básica', 'pre': []}, {'name': 'Introducción a la Neurociencia', 'sem': 2, 'area': 'Formación básica', 'pre': ['Fundamentos Neuroanatómicos y Funcionales del Sistema Nervioso']}, {'name': 'Neuropsicología', 'sem': 3, 'area': 'Formación básica', 'pre': ['Introducción a la Neurociencia']}, {'name': 'Procesos Psicológicos I', 'sem': 1, 'area': 'Formación profesional', 'pre': []}, {'name': 'Taller de Habilidades Profesionales I', 'sem': 1, 'area': 'Formación profesional', 'pre': []}, {'name': 'Introducción a la Psicología', 'sem': 1, 'area': 'Formación profesional', 'pre': []}, {'name': 'Procesos Psicológicos II', 'sem': 2, 'area': 'Formación profesional', 'pre': ['Procesos Psicológicos I']}, {'name': 'Taller de Habilidades Profesionales II', 'sem': 2, 'area': 'Formación profesional', 'pre': ['Taller de Habilidades Profesionales I']}, {'name': 'Psicología Social', 'sem': 2, 'area': 'Formación profesional', 'pre': []}, {'name': 'Psicología de la Personalidad', 'sem': 3, 'area': 'Formación profesional', 'pre': []}, {'name': 'Psicología del Desarrollo I: Primera y Segunda Infancia', 'sem': 3, 'area': 'Formación profesional', 'pre': []}, {'name': 'Teorías Psicológicas I', 'sem': 3, 'area': 'Formación profesional', 'pre': []}, {'name': 'Evaluación Psicométrica', 'sem': 4, 'area': 'Formación profesional', 'pre': ['Psicología de la Personalidad']}, {'name': 'Intervención Psicosocial con Grupos', 'sem': 4, 'area': 'Formación profesional', 'pre': ['Psicología Social']}, {'name': 'Introducción a la Investigación en Psicología', 'sem': 4, 'area': 'Formación profesional', 'pre': []}, {'name': 'Psicología del Desarrollo II: Adolescencia y Adultez', 'sem': 4, 'area': 'Formación profesional', 'pre': []}, {'name': 'Teorías Psicológicas II', 'sem': 4, 'area': 'Formación profesional', 'pre': []}, {'name': 'Evaluación Proyectiva', 'sem': 5, 'area': 'Formación profesional', 'pre': ['Psicología de la Personalidad']}, {'name': 'Intervención Sociocomunitaria', 'sem': 5, 'area': 'Formación profesional', 'pre': ['Intervención Psicosocial con Grupos']}, {'name': 'Metodología y Análisis de Datos Cuantitativos', 'sem': 5, 'area': 'Formación profesional', 'pre': ['Introducción a la Investigación en Psicología']}, {'name': 'Psicología Organizacional', 'sem': 5, 'area': 'Formación profesional', 'pre': []}, {'name': 'Teorías Psicológicas III', 'sem': 5, 'area': 'Formación profesional', 'pre': []}, {'name': 'Psicodiagnóstico Infanto Juvenil', 'sem': 6, 'area': 'Formación profesional', 'pre': ['Evaluación Psicométrica', 'Evaluación Proyectiva']}, {'name': 'Intervención en Organizaciones', 'sem': 6, 'area': 'Formación profesional', 'pre': ['Psicología Organizacional']}, {'name': 'Metodología y Análisis de Datos Cualitativos', 'sem': 6, 'area': 'Formación profesional', 'pre': ['Introducción a la Investigación en Psicología']}, {'name': 'Teorías Psicológicas IV', 'sem': 6, 'area': 'Formación profesional', 'pre': []}, {'name': 'Psicodiagnóstico Adulto', 'sem': 7, 'area': 'Formación profesional', 'pre': ['Evaluación Psicométrica', 'Evaluación Proyectiva']}, {'name': 'Intervención Clínica Infanto Juvenil', 'sem': 7, 'area': 'Formación profesional', 'pre': ['Psicodiagnóstico Infanto Juvenil', 'Psicopatología y Psicofarmacología Infanto Juvenil']}, {'name': 'Proyecto de Tesis', 'sem': 7, 'area': 'Formación profesional', 'pre': ['Metodología y Análisis de Datos Cuantitativos', 'Metodología y Análisis de Datos Cualitativos']}, {'name': 'Psicología de la Educación', 'sem': 7, 'area': 'Formación profesional', 'pre': []}, {'name': 'Psicopatología y Psicofarmacología Infanto Juvenil', 'sem': 7, 'area': 'Formación profesional', 'pre': []}, {'name': 'Desempeño Ético del Psicólogo', 'sem': 8, 'area': 'Formación profesional', 'pre': []}, {'name': 'Intervención Clínica Adulto', 'sem': 8, 'area': 'Formación profesional', 'pre': ['Psicodiagnóstico Adulto', 'Psicopatología y Psicofarmacología Adulto']}, {'name': 'Seminario de Tesis', 'sem': 8, 'area': 'Formación profesional', 'pre': ['Proyecto de Tesis']}, {'name': 'Intervención Psicoeducativa en Contextos Escolares', 'sem': 8, 'area': 'Formación profesional', 'pre': ['Psicología de la Educación']}, {'name': 'Psicopatología y Psicofarmacología Adulto', 'sem': 8, 'area': 'Formación profesional', 'pre': []}, {'name': 'Psicología de la Salud', 'sem': 8, 'area': 'Formación profesional', 'pre': []}, {'name': 'Psicología Jurídica', 'sem': 9, 'area': 'Formación profesional', 'pre': []}, {'name': 'Práctica Avanzada I', 'sem': 9, 'area': 'Formación profesional', 'pre': ['*Todas las asignaturas hasta el 8° semestre*']}, {'name': 'Optativo de Especialidad I', 'sem': 9, 'area': 'Formación profesional', 'pre': []}, {'name': 'Optativo de Especialidad II', 'sem': 9, 'area': 'Formación profesional', 'pre': []}, {'name': 'Práctica Avanzada II', 'sem': 10, 'area': 'Formación profesional', 'pre': ['Práctica Avanzada I']}, {'name': 'Optativo de Especialidad III', 'sem': 10, 'area': 'Formación profesional', 'pre': []}, {'name': 'Optativo de Especialidad IV', 'sem': 10, 'area': 'Formación profesional', 'pre': []}, {'name': 'Electivo de Comunicación I', 'sem': 1, 'area': 'Formación general', 'pre': []}, {'name': 'Electivo de Comunicación II', 'sem': 2, 'area': 'Formación general', 'pre': []}, {'name': 'Electivo de Desarrollo del Pensamiento', 'sem': 3, 'area': 'Formación general', 'pre': []}, {'name': 'Electivo de Desarrollo Personal', 'sem': 4, 'area': 'Formación general', 'pre': []}, {'name': 'Electivo de Responsabilidad Social', 'sem': 5, 'area': 'Formación general', 'pre': []}, {'name': 'Electivo de Ética', 'sem': 6, 'area': 'Formación general', 'pre': []}];
+
+function loadProgress(){ try{ return JSON.parse(localStorage.getItem('malla_psico_ua_2022')||'{}') }catch(e){ return {} } }
+function saveProgress(x){ localStorage.setItem('malla_psico_ua_2022', JSON.stringify(x)) }
+var progress = loadProgress();
+
+function statusOf(name){
+  var c = courses.find(function(x){ return x.name===name });
+  var done = !!progress[name];
+  if(done) return 'aprobada';
+  var unmet = (c.pre||[]).filter(function(p){ return p.indexOf('*')!==0 && !progress[p] });
+  return unmet.length===0 ? 'disponible' : 'bloqueada';
+}
+
+function refresh(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var q = document.getElementById('search').value.trim().toLowerCase();
+  var areaSel = document.getElementById('areaFilter').value;
+  var semSel = document.getElementById('semesterFilter').value;
+  var stSel = document.getElementById('statusFilter').value;
+  var visible=0;
+  cards.forEach(function(card){
+    var name = card.getAttribute('data-name');
+    var area = card.getAttribute('data-area');
+    var sem = card.getAttribute('data-sem');
+    var st = statusOf(name);
+    card.classList.remove('aprobada','disponible','bloqueada');
+    card.classList.add(st);
+    card.querySelector('.state').textContent = st;
+    var matches = (areaSel==='todas'||area===areaSel) &&
+                  (semSel==='todos'||semSel===sem) &&
+                  (!q || name.toLowerCase().indexOf(q)>-1) &&
+                  (stSel==='todas' || stSel===st || (stSel==='pendientes' && st!=='aprobada'));
+    card.classList.toggle('hidden', !matches);
+    if(matches) visible++;
+    card.onclick = function(){ openDrawer(name) };
+    card.onkeypress = function(e){ if(e.key==='Enter'){ openDrawer(name) } };
+  });
+  document.getElementById('count').textContent = (q || areaSel!=='todas' || semSel!=='todos' || stSel!=='todas')
+    ? (visible+' asignatura(s) visibles') : (cards.length+' asignaturas totales');
+}
+
+function openDrawer(name){
+  var c = courses.find(function(x){ return x.name===name });
+  document.getElementById('dTitle').textContent = c.name;
+  document.getElementById('dSem').textContent = 'Semestre '+c.sem;
+  document.getElementById('dArea').textContent = c.area;
+  document.getElementById('dState').textContent = statusOf(name);
+  document.getElementById('dPre').textContent = (c.pre && c.pre.length)? c.pre.join(' · ') : '—';
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('toggleBtn').onclick = function(){
+    progress[name] = !progress[name];
+    saveProgress(progress);
+    refresh();
+    openDrawer(name);
+  };
+}
+document.getElementById('closeBtn').onclick = function(){ document.getElementById('drawer').classList.remove('open') };
+
+['statusFilter','areaFilter','semesterFilter'].forEach(function(id){
+  document.getElementById(id).addEventListener('change', refresh);
+});
+document.getElementById('search').addEventListener('input', refresh);
+
+document.getElementById('exportBtn').addEventListener('click', function(){
+  var dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(progress, null, 2));
+  var a = document.createElement('a'); a.href=dataStr; a.download='progreso_malla_psico_ua_2022.json'; a.click();
+});
+document.getElementById('importFile').addEventListener('change', function(e){
+  var file=e.target.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    try{
+      var obj = JSON.parse(ev.target.result);
+      if(obj && typeof obj==='object'){ progress=obj; saveProgress(progress); refresh(); alert('Progreso importado ✔'); }
+      else alert('Archivo inválido');
+    }catch(err){ alert('No se pudo importar el JSON'); }
+  };
+  reader.readAsText(file);
+});
+
+refresh();
+</script>
+</body></html>
